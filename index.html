@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mini Social Media App</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="brand">MiniSocial</div>
+  <div class="nav-actions">
+    <button id="themeToggle" class="icon-btn">🌙</button>
+    <div id="navUser" class="nav-user hidden">
+      <img id="navAvatar" src="" alt="avatar">
+      <span id="navName"></span>
+      <button id="logoutBtn" class="btn small danger">Logout</button>
+    </div>
+  </div>
+</nav>
+
+<main id="authWrapper" class="center">
+  <section id="signupView" class="card auth-card">
+    <h2>Create Account</h2>
+    <label class="file-label">Profile picture<input id="signupAvatarInput" type="file" accept="image/*"></label>
+    <input id="signupName" placeholder="Full Name">
+    <input id="signupEmail" placeholder="Email" type="email">
+    <input id="signupPassword" placeholder="Password" type="password">
+    <div class="row">
+      <button id="signupBtn" class="btn">Sign Up</button>
+      <button id="goToLogin" class="btn ghost">Login</button>
+    </div>
+  </section>
+
+  <section id="loginView" class="card auth-card hidden">
+    <h2>Login</h2>
+    <input id="loginEmail" placeholder="Email" type="email">
+    <input id="loginPassword" placeholder="Password" type="password">
+    <div class="row">
+      <button id="loginBtn" class="btn">Login</button>
+      <button id="goToSignup" class="btn ghost">Sign Up</button>
+    </div>
+  </section>
+</main>
+
+<main id="app" class="container hidden">
+  <header class="header-card">
+    <div>
+      <h1 class="title">Your Feed</h1>
+      <p class="sub">Share posts with text, image, emojis. Edit & delete your posts.</p>
+    </div>
+    <div class="header-controls">
+      <input id="globalSearch" placeholder="Search posts...">
+      <select id="globalSort">
+        <option value="latest">Latest</option>
+        <option value="oldest">Oldest</option>
+        <option value="mostLiked">Most Liked</option>
+      </select>
+    </div>
+  </header>
+
+  <section class="card composer">
+    <div class="composer-top">
+      <img id="composerAvatar" class="avatar" src="" alt="me">
+      <textarea id="composerText" placeholder="What's happening?" rows="3"></textarea>
+    </div>
+    <div class="composer-bottom">
+      <input id="composerImageUrl" placeholder="Image URL (optional)">
+      <label class="file-label small">Upload Image<input id="composerImageFile" type="file" accept="image/*"></label>
+      <div class="row between">
+        <div class="emoji-bar">
+          <button class="emoji">😊</button>
+          <button class="emoji">😂</button>
+          <button class="emoji">😍</button>
+          <button class="emoji">😮</button>
+          <button class="emoji">😎</button>
+        </div>
+        <div>
+          <button id="clearComposer" class="btn ghost small">Clear</button>
+          <button id="publishBtn" class="btn">Post</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="postsList" class="posts"></section>
+</main>
+
+<div id="editPopup" class="modal hidden">
+  <div class="modal-card">
+    <h3>Edit Post</h3>
+    <textarea id="editText" rows="5"></textarea>
+    <input id="editImageUrl" placeholder="Image URL (optional)">
+    <div class="row end">
+      <button id="cancelEdit" class="btn ghost">Cancel</button>
+      <button id="saveEdit" class="btn">Save</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
